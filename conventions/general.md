@@ -28,9 +28,65 @@
   question they answer. For example, `inv.check(d)` becomes
   `invoice.isOverdue(today)`, and `notify(inv)` becomes
   `sendPaymentReminder(invoice)`.
+- Pick the verb that matches the kind of work, using the tables below.
+  For example, `listOverdueInvoices()` becomes `fetchOverdueInvoices()`
+  when it queries a database, and `total()` becomes `calculateTotal()`
+  when it adds up the line items.
+- Say what an action applies to. `generate()` becomes
+  `generateInvoicePdf()`, and `validate()` becomes
+  `findDuplicateInvoices()` when it reports what it finds instead of
+  rejecting input.
+- Leave out a qualifier the class already supplies. On
+  `StripePaymentClient`, write `refundPayment(paymentId)`, not
+  `refundStripePayment(paymentId)`. Still name what the method acts on:
+  `refund(paymentId)` says too little.
+- Name what a method returns, and the variable that receives it, for
+  what they contain. A query that returns invoice IDs is
+  `fetchOverdueInvoiceIds()`, and its result goes in
+  `overdueInvoiceIds`. Use `fetchOverdueInvoices()` only when it returns
+  the invoices themselves.
+- When returning `null` or throwing for a missing value is a deliberate
+  part of a method's API, say so with an `OrNull` or `OrThrow` suffix:
+  `findUserByEmailOrNull(email)`, `findUserByEmailOrThrow(email)`. Do
+  not add `OrThrow` because a method fails on bad input.
+  `generateInvoicePdf()` keeps its name even though it throws when its
+  arguments are invalid.
+- Name a class for what it represents, and a result type for the
+  operation that returns it. `GenerateResult` becomes
+  `InvoiceGenerationResult`.
+- Prefer a longer, exact name to a shorter, vague one.
 - Use full words when an abbreviation would make the reader guess.
   Familiar domain terms such as `id` and short names such as `i` for
   an index in a small loop are clear in context.
+
+Verbs for methods that return a value:
+
+| Verb | Use when | Example |
+| --- | --- | --- |
+| `get` | The value is already held. The call does no real work and cannot fail. | `getDisplayName()` |
+| `fetch` | The value comes from another system, such as a database, an API, or a service. | `fetchOverdueInvoices()` |
+| `read` | The value comes from a file or a stream. | `readCsvFile(path)` |
+| `load` | Stored data is read and kept in memory for reuse, usually once. | `loadConfiguration()` |
+| `calculate` | The value is computed from the inputs, with no outside call. Use it instead of `compute`. | `calculateSalesTax(invoice)` |
+| `find` | The value is searched for and may not exist. | `findUserByEmailOrNull(email)` |
+| `resolve` | The value is worked out by applying rules to several candidates. | `resolveLocale(request)` |
+| `parse` | The value is extracted from text. | `parseInvoiceNumber(text)` |
+
+Verbs for methods that make something:
+
+| Verb | Use when | Example |
+| --- | --- | --- |
+| `generate` | The method produces a new artifact or a fresh value, such as a file, source code, or an id. | `generateInvoicePdf(invoice)` |
+| `build` | The method assembles an object in memory from the parts it is given. | `buildInvoice(lineItems)` |
+| `create` | The method makes a new record or resource that then exists somewhere. | `createUser(request)` |
+
+`fetch` hands data back to the caller. `load` brings it into memory to be
+held and reused.
+
+When several verbs fit, choose the one that tells the caller what they
+can rely on. A lookup by email fits both `fetch` and `find`. Use
+`findUserByEmailOrNull(email)`, because the caller has to handle a
+missing user whether the answer comes from a database or a cache.
 
 ## Method structure and readability
 
