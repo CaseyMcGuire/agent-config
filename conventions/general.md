@@ -36,6 +36,11 @@
   `generateInvoicePdf()`, and `validate()` becomes
   `findDuplicateInvoices()` when it reports what it finds instead of
   rejecting input.
+- Name what a method returns, and the variable that receives it, for
+  what they contain. A query that returns invoice IDs is
+  `fetchOverdueInvoiceIds()`, and its result goes in
+  `overdueInvoiceIds`. Use `fetchOverdueInvoices()` only when it returns
+  the invoices themselves.
 - When returning `null` or throwing for a missing value is a deliberate
   part of a method's API, say so with an `OrNull` or `OrThrow` suffix:
   `findUserByEmailOrNull(email)`, `findUserByEmailOrThrow(email)`. Do
@@ -73,6 +78,11 @@ Verbs for methods that make something:
 
 `fetch` hands data back to the caller. `load` brings it into memory to be
 held and reused.
+
+When several verbs fit, choose the one that tells the caller what they
+can rely on. A lookup by email fits both `fetch` and `find`. Use
+`findUserByEmailOrNull(email)`, because the caller has to handle a
+missing user whether the answer comes from a database or a cache.
 
 ## Method structure and readability
 
