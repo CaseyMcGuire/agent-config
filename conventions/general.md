@@ -36,6 +36,10 @@
   `generateInvoicePdf()`, and `validate()` becomes
   `findDuplicateInvoices()` when it reports what it finds instead of
   rejecting input.
+- Leave out a qualifier the class already supplies. On
+  `StripePaymentClient`, write `refundPayment(paymentId)`, not
+  `refundStripePayment(paymentId)`. Still name what the method acts on:
+  `refund(paymentId)` says too little.
 - Name what a method returns, and the variable that receives it, for
   what they contain. A query that returns invoice IDs is
   `fetchOverdueInvoiceIds()`, and its result goes in
