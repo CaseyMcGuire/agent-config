@@ -28,15 +28,18 @@
   question they answer. For example, `inv.check(d)` becomes
   `invoice.isOverdue(today)`, and `notify(inv)` becomes
   `sendPaymentReminder(invoice)`.
-- Pick the verb that matches the kind of work. A method that queries a
-  database or another service fetches. One that computes a value
-  calculates. One that writes a file says so. For example,
-  `listManagedTables()` becomes `fetchManagedTables()`, and
-  `nextVersion()` becomes `calculateNextVersion()`.
+- Pick the verb that matches the kind of work, using the tables below.
+  For example, `listManagedTables()` becomes `fetchManagedTables()`
+  when it queries a database, and `nextVersion()` becomes
+  `calculateNextVersion()`.
 - Say what an action applies to. `generate()` becomes
   `generateNextMigrationFile()`, and `validate()` becomes
   `detectSchemaDrift()` when it reports drift instead of rejecting
   input.
+- When returning `null` or throwing is part of a method's contract, say
+  so with an `OrNull` or `OrThrow` suffix. `findUserByEmailOrNull(email)`
+  returns `null` when no user matches, and `fetchOrderOrThrow(orderId)`
+  throws when the order is missing.
 - Name a class for what it represents, and a result type for the
   operation that returns it. `GenerateResult` becomes
   `MigrationGenerationResult`.
@@ -44,6 +47,30 @@
 - Use full words when an abbreviation would make the reader guess.
   Familiar domain terms such as `id` and short names such as `i` for
   an index in a small loop are clear in context.
+
+Verbs for methods that return a value:
+
+| Verb | Use when | Example |
+| --- | --- | --- |
+| `get` | The value is already held. The call does no real work and cannot fail. | `getDisplayName()` |
+| `fetch` | The value comes from another system, such as a database, an API, or a service. | `fetchManagedTables()` |
+| `read` | The value comes from a file or a stream. | `readMigrationFile(path)` |
+| `load` | Stored data is read and kept in memory for reuse, usually once. | `loadConfiguration()` |
+| `calculate` | The value is computed from the inputs, with no outside call. Use it instead of `compute`. | `calculateNextVersion()` |
+| `find` | The value is searched for and may not exist. | `findUserByEmailOrNull(email)` |
+| `resolve` | The value is worked out by applying rules to several candidates. | `resolveEdgeJoin(edge)` |
+| `parse` | The value is extracted from text. | `parseVersionNumber(filename)` |
+
+Verbs for methods that make something:
+
+| Verb | Use when | Example |
+| --- | --- | --- |
+| `generate` | The method produces a new artifact or a fresh value, such as a file, source code, or an id. | `generateNextMigrationFile()` |
+| `build` | The method assembles an object in memory from the parts it is given. | `buildEntitySchema(columns)` |
+| `create` | The method makes a new record or resource that then exists somewhere. | `createUser(request)` |
+
+`fetch` hands data back to the caller. `load` brings it into memory to be
+held and reused.
 
 ## Method structure and readability
 
