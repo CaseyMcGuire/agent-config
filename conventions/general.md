@@ -45,12 +45,13 @@
   `fetchOverdueInvoiceIds()`, and its result goes in
   `overdueInvoiceIds`. Use `fetchOverdueInvoices()` only when it returns
   the invoices themselves.
-- When returning `null` or throwing for a missing value is a deliberate
-  part of a method's API, say so with an `OrNull` or `OrThrow` suffix:
-  `findUserByEmailOrNull(email)`, `findUserByEmailOrThrow(email)`. Do
-  not add `OrThrow` because a method fails on bad input.
-  `generateInvoicePdf()` keeps its name even though it throws when its
-  arguments are invalid.
+- Add an `OrNull` or `OrThrow` suffix only to tell two variants of one
+  operation apart, or when the language cannot show a missing value in
+  the return type. `findUserByEmail(email)` needs no suffix when its
+  return type is nullable. If a throwing variant is added, name the
+  pair `findUserByEmailOrNull(email)` and
+  `findUserByEmailOrThrow(email)`. Do not add `OrThrow` because a
+  method fails on bad input.
 - Name a class for what it represents, and a result type for the
   operation that returns it. `GenerateResult` becomes
   `InvoiceGenerationResult`.
@@ -68,7 +69,7 @@ Verbs for methods that return a value:
 | `read` | The value comes from a file or a stream. | `readCsvFile(path)` |
 | `load` | Stored data is read and kept in memory for reuse, usually once. | `loadConfiguration()` |
 | `calculate` | The value is computed from the inputs, with no outside call. Use it instead of `compute`. | `calculateSalesTax(invoice)` |
-| `find` | The value is searched for and may not exist. | `findUserByEmailOrNull(email)` |
+| `find` | The value is searched for and may not exist. | `findUserByEmail(email)` |
 | `resolve` | The value is worked out by applying rules to several candidates. | `resolveLocale(request)` |
 | `parse` | The value is extracted from text. | `parseInvoiceNumber(text)` |
 
@@ -85,8 +86,8 @@ held and reused.
 
 When several verbs fit, choose the one that tells the caller what they
 can rely on. A lookup by email fits both `fetch` and `find`. Use
-`findUserByEmailOrNull(email)`, because the caller has to handle a
-missing user whether the answer comes from a database or a cache.
+`findUserByEmail(email)`, because the caller has to handle a missing
+user whether the answer comes from a database or a cache.
 
 ## Method structure and readability
 
