@@ -36,10 +36,12 @@
   `generateNextMigrationFile()`, and `validate()` becomes
   `detectSchemaDrift()` when it reports drift instead of rejecting
   input.
-- When returning `null` or throwing is part of a method's contract, say
-  so with an `OrNull` or `OrThrow` suffix. `findUserByEmailOrNull(email)`
-  returns `null` when no user matches, and `fetchOrderOrThrow(orderId)`
-  throws when the order is missing.
+- When returning `null` or throwing for a missing value is a deliberate
+  part of a method's API, say so with an `OrNull` or `OrThrow` suffix:
+  `findUserByEmailOrNull(email)`, `findUserByEmailOrThrow(email)`. Do
+  not add `OrThrow` because a method fails on bad input.
+  `generateNextMigrationFile()` keeps its name even though it throws
+  when its arguments are invalid.
 - Name a class for what it represents, and a result type for the
   operation that returns it. `GenerateResult` becomes
   `MigrationGenerationResult`.
