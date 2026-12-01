@@ -28,6 +28,19 @@
   question they answer. For example, `inv.check(d)` becomes
   `invoice.isOverdue(today)`, and `notify(inv)` becomes
   `sendPaymentReminder(invoice)`.
+- Pick the verb that matches the kind of work. A method that queries a
+  database or another service fetches. One that computes a value
+  calculates. One that writes a file says so. For example,
+  `listManagedTables()` becomes `fetchManagedTables()`, and
+  `nextVersion()` becomes `calculateNextVersion()`.
+- Say what an action applies to. `generate()` becomes
+  `generateNextMigrationFile()`, and `validate()` becomes
+  `detectSchemaDrift()` when it reports drift instead of rejecting
+  input.
+- Name a class for what it represents, and a result type for the
+  operation that returns it. `GenerateResult` becomes
+  `MigrationGenerationResult`.
+- Prefer a longer, exact name to a shorter, vague one.
 - Use full words when an abbreviation would make the reader guess.
   Familiar domain terms such as `id` and short names such as `i` for
   an index in a small loop are clear in context.
