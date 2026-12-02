@@ -96,17 +96,34 @@ user whether the answer comes from a database or a cache.
 - Keep high-level flow separate from implementation details. Extract
   cohesive steps into helpers when doing so makes the coordinating method
   easier to follow.
+- Keep a coordinating method to one line per step. Move a multi-line
+  expression that parses, builds, or resolves a value into a private
+  method named for the value, even when it is only a few lines. A single
+  short expression can stay inline.
+- Give each branch of a dispatching `when` or `switch` a single call to
+  a helper named for that branch.
 - Prefer guard clauses and early returns when they reduce nesting and
   make the main path easier to follow.
 - Group related statements together and separate distinct steps with
   blank lines.
 - Split methods and components by responsibility, not arbitrary line counts.
-  Avoid extracting trivial statements that are clearer inline.
-- Comment on non-obvious intent and important constraints. Explain intent
-  rather than narrating individual statements.
+- Comment on non-obvious intent and important constraints. Say what the
+  code is for in one plain sentence. Do not explain how the lines work.
 
 When an example would help clarify these guidelines, read the
 [order-service example](./examples/method-structure.md).
+
+## Error handling
+
+- Report failures in one place, at the entry point, such as a `main`
+  function. Code below it throws.
+- Do not print an error and end the process from a helper. A helper that
+  needs a name like `loadConfigurationOrExit()` should throw instead.
+- When the entry point has to tell one failure from another, have the
+  code that fails throw its own exception type. Callers should not need
+  a `try`/`catch` only to add context.
+- A helper may still catch a failure to undo its own work, as long as it
+  rethrows.
 
 ## Communication
 
