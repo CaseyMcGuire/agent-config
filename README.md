@@ -77,7 +77,7 @@ Copy-paste entry files for specific tools are in [adapters/](./adapters/README.m
 | [conventions/general.md](./conventions/general.md) | General coding conventions and validation. |
 | [conventions/language/java.md](./conventions/language/java.md) | Java conventions. |
 | [conventions/language/graphql.md](./conventions/language/graphql.md) | GraphQL conventions and a mutation response example. |
-| [conventions/language/kotlin.md](./conventions/language/kotlin.md) | Kotlin file organization, call formatting, mapping, dependency injection, and sealed hierarchies. |
+| [conventions/language/kotlin.md](./conventions/language/kotlin.md) | Kotlin file organization, class layout, call formatting, mapping, dependency injection, and sealed hierarchies. |
 | [conventions/language/typescript.md](./conventions/language/typescript.md) | TypeScript discriminated unions and frontend imports. |
 | [conventions/libraries/react/README.md](./conventions/libraries/react/README.md) | React conventions. |
 | [conventions/libraries/react/stylex.md](./conventions/libraries/react/stylex.md) | StyleX conventions. |

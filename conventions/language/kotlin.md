@@ -7,6 +7,14 @@
 - Keep a private implementation type in its owner's file when moving it
   would require wider visibility or obscure which type owns it.
 
+## Class layout
+
+- Put the companion object at the top of the class body.
+- Do not prefix a property name with an underscore. Name a private
+  property for what it holds, and use `private set` instead of a
+  separate backing property.
+- Add `@PublishedApi` only to a member that an inline function calls.
+
 ## Multiline calls and chains
 
 - In a multiline call with named arguments, put one argument on each
