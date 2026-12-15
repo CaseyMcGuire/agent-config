@@ -125,6 +125,31 @@ When an example would help clarify these guidelines, read the
 - A helper may still catch a failure to undo its own work, as long as it
   rethrows.
 
+## Tests
+
+- Write one test per behavior a caller can observe, not one per
+  function, branch, field, or input value.
+- When several cases check the same rule with different inputs, use one
+  table-driven test. Write separate tests only when the setup or the
+  meaning of a failure differs.
+- Before adding a test, name the bug it would catch that no existing
+  test catches. If breaking the code that way already fails another
+  test, do not add it.
+- Do not test what the compiler or a library guarantees. Do not pin
+  incidental detail, such as exact message text or generated source,
+  when an assertion on behavior covers it.
+- When a broader test makes narrower ones redundant, delete them. This
+  is consolidation, not weakening, if the same deliberate breakages
+  still fail. Call it out in the report: name each removed test and the
+  test that now covers it.
+- In a plan, list the behaviors each stage will test, one line each.
+- Put a one-line comment above test setup that is hard to read at a
+  glance, such as mocks, stubs, and fixture wiring. Say what it stands
+  in for and which situation it creates for the test. Do not restate
+  the calls. `// Mock the payment client` says nothing.
+  `// The second charge is declined, so one invoice stays unpaid.`
+  says what the test relies on.
+
 ## Communication
 
 - Lead with the recommendation and the reason. Mention alternatives only
@@ -144,6 +169,8 @@ When an example would help clarify these guidelines, read the
 
 - If validation fails, fix the cause. Do not weaken tests, delete
   assertions, suppress warnings, or loosen types to get a pass.
+  Consolidating redundant tests as described under [Tests](#tests) is
+  not weakening.
 - Report bugs or debt found outside the task. Do not fix them.
 - If the task turns out larger than expected, stop and say so before
   continuing.
