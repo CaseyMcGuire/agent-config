@@ -107,6 +107,20 @@ user whether the answer comes from a database or a cache.
 - Group related statements together and separate distinct steps with
   blank lines.
 - Split methods and components by responsibility, not arbitrary line counts.
+- Return what a function produces. Do not pass a collection, builder, or
+  other accumulator into a function for it to fill. Each function
+  returns its part and the caller combines the parts. For example,
+  `collectOverdueInvoices(customer, overdueInvoices)` becomes
+  `findOverdueInvoices(customer)`. A function may still fill a
+  collection or builder that it creates itself and returns.
+- Put a function in the class or module that uses it. A function with
+  one caller is a private function of that caller's class or module,
+  not a separate file, helper class, or utility module. Move it out only
+  when a second caller needs it.
+- Use a free-standing function only where the language or framework
+  expects one, such as a program's entry point, a UI component, an
+  extension of the type it converts or names, or a builder DSL. Do not
+  keep a file of loose helper functions.
 - Comment on non-obvious intent and important constraints. Say what the
   code is for in one plain sentence. Do not explain how the lines work.
 
