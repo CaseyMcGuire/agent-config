@@ -55,6 +55,7 @@ After installation, start a fresh session and check native discovery:
 | --- | --- | --- |
 | Feature workflow | `$agent-config:feature-workflow` | `/agent-config:feature-workflow` |
 | Advisory Mode | `$agent-config:advisory-mode` | `/agent-config:advisory-mode` |
+| Book Wiki | `$agent-config:book-wiki` | `/agent-config:book-wiki` |
 
 Advisory Mode requires explicit activation in both tools. Its shared `SKILL.md`
 sets `disable-model-invocation: true` for Claude Code, and its `agents/openai.yaml`

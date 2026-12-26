@@ -1,0 +1,9 @@
+interface:
+  display_name: "Book Wiki"
+  short_description: "Summarize books and organize annotated passages in the wiki"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "Use $agent-config:book-wiki to draft a chapter summary from my annotated PDF for review in chat."
+
+policy:
+  allow_implicit_invocation: true

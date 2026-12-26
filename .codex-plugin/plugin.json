@@ -1,7 +1,7 @@
 {
   "name": "agent-config",
-  "version": "0.2.0",
-  "description": "Shared coding workflows for Claude Code and Codex.",
+  "version": "0.3.0",
+  "description": "Coding workflows and book notes for Claude Code and Codex.",
   "author": {
     "name": "CaseyMcGuire"
   },
@@ -9,8 +9,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "agent-config",
-    "shortDescription": "Shared coding workflows",
-    "longDescription": "Plan and implement features in reviewable stages, or enter Advisory Mode for explanations and code in chat with project edits only on request.",
+    "shortDescription": "Coding workflows and book notes",
+    "longDescription": "Plan and implement features in stages, use Advisory Mode for code and explanations in chat, or turn annotated books into chapter summaries and wiki notes.",
     "developerName": "CaseyMcGuire",
     "category": "Productivity",
     "capabilities": [
@@ -19,7 +19,8 @@
     ],
     "defaultPrompt": [
       "Use $agent-config:feature-workflow to plan a feature.",
-      "Use $agent-config:advisory-mode to explain concepts and help me get unblocked."
+      "Use $agent-config:advisory-mode to explain concepts and help me get unblocked.",
+      "Use $agent-config:book-wiki to preview a chapter summary from my annotated PDF."
     ]
   }
 }
