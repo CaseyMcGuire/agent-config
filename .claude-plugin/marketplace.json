@@ -1,6 +1,6 @@
 {
   "name": "agent-config",
-  "description": "Shared coding workflows for Claude Code and Codex.",
+  "description": "Coding workflows and book notes for Claude Code and Codex.",
   "owner": {
     "name": "CaseyMcGuire"
   },

@@ -1,6 +1,6 @@
 # agent-config
 
-Tool-independent instructions for coding agents across projects.
+Tool-independent coding conventions and skills for software development and book notes.
 
 ## Use
 
@@ -52,10 +52,16 @@ Installed skills are available in fresh sessions:
 | --- | --- | --- |
 | Feature workflow | `$agent-config:feature-workflow` | `/agent-config:feature-workflow` |
 | Advisory Mode | `$agent-config:advisory-mode` | `/agent-config:advisory-mode` |
+| Book Wiki | `$agent-config:book-wiki` | `/agent-config:book-wiki` |
 
 Advisory Mode is opt-in: it explains concepts, helps with debugging, and can
 provide complete code examples in chat. Project files change only when you
 explicitly request an edit. The mode stays active until you ask to exit it.
+
+Book Wiki can draft notes from a local or uploaded book. For example, ask
+it to summarize a chapter from an annotated PDF and show the draft in chat.
+Reading or publishing wiki pages requires a separately authorized
+caseymcguire.com MCP connection.
 
 Plugin updates bring in added, changed, and removed skills; update timing
 follows each tool's refresh behavior. The shared-config pointer still supplies coding preferences
@@ -72,6 +78,7 @@ Copy-paste entry files for specific tools are in [adapters/](./adapters/README.m
 | [workflow.md](./workflow.md) | Task scope, skill selection, and Git workflow. |
 | [skills/feature-workflow/SKILL.md](./skills/feature-workflow/SKILL.md) | Shared feature planning, implementation, and review procedure. |
 | [skills/advisory-mode/SKILL.md](./skills/advisory-mode/SKILL.md) | Opt-in explanations, debugging advice, and code in chat; project edits only on request. |
+| [skills/book-wiki/SKILL.md](./skills/book-wiki/SKILL.md) | Chapter summaries, annotated passages, book synthesis, themes, and wiki updates. |
 | [.codex-plugin/plugin.json](./.codex-plugin/plugin.json) and [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) | Native plugin metadata; both discover the canonical `skills/` directory. |
 | [.agents/plugins/marketplace.json](./.agents/plugins/marketplace.json) and [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) | Per-tool catalogs for installing this repository as a plugin. |
 | [conventions/general.md](./conventions/general.md) | General coding conventions and validation. |

@@ -1,7 +1,7 @@
 {
   "name": "agent-config",
-  "version": "0.2.0",
-  "description": "Shared coding workflows for Claude Code and Codex.",
+  "version": "0.3.0",
+  "description": "Coding workflows and book notes for Claude Code and Codex.",
   "author": {
     "name": "CaseyMcGuire"
   },
