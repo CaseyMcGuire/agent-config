@@ -10,6 +10,9 @@
 ## Class layout
 
 - Put the companion object at the top of the class body.
+- Declare constants in the companion object of the class that owns
+  them. Use `private const val` whenever possible. Use top-level
+  constants only when no single class naturally owns them.
 - Do not prefix a property name with an underscore. Name a private
   property for what it holds, and use `private set` instead of a
   separate backing property.
