@@ -103,6 +103,16 @@ user whether the answer comes from a database or a cache.
 - Use local variables to give expressions meaningful names, even when
   the expression is short and used only once. Choose a name that
   explains what the expression represents in the domain.
+
+  ```kotlin
+  val remainingCapacity = maximumCapacity - currentOccupancy
+  val canAccommodateGroup = remainingCapacity >= groupSize
+
+  if (canAccommodateGroup) {
+    reserveSeats(groupSize)
+  }
+  ```
+
 - Prefer named boolean variables for conditions whose meaning the
   reader would otherwise have to infer. Keep a condition inline when
   it already reads naturally.
