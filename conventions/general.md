@@ -100,6 +100,31 @@ user whether the answer comes from a database or a cache.
   expression that parses, builds, or resolves a value into a private
   method named for the value, even when it is only a few lines. A single
   short expression can stay inline.
+- Use local variables to give expressions meaningful names, even when
+  the expression is short and used only once. Choose a name that
+  explains what the expression represents in the domain.
+- Prefer named boolean variables for conditions whose meaning the
+  reader would otherwise have to infer. Keep a condition inline when
+  it already reads naturally.
+
+  **Before**
+
+  ```kotlin
+  if (viewer.id == asset.ownerId) {
+    return Allow
+  }
+  ```
+
+  **After**
+
+  ```kotlin
+  val isAssetOwner = viewer.id == asset.ownerId
+
+  if (isAssetOwner) {
+    return Allow
+  }
+  ```
+
 - Give each branch of a dispatching `when` or `switch` a single call to
   a helper named for that branch.
 - Prefer guard clauses and early returns when they reduce nesting and
