@@ -42,3 +42,7 @@ export default function Component(props: Props) {
 - Expose meaningful callbacks such as `onSubmit(text)` or
   `onSubmit(title, content)`. Let the caller coordinate saving or submitting
   those values.
+- A form can instead get its behavior from a hook written for it, such as
+  `usePostEditForm`. The hook holds the values, saves them, and reports
+  errors; the form component renders what the hook returns and needs no
+  `onSubmit` callback. Keep the saving in the hook, not in the component.
